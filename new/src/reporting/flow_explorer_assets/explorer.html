@@ -1,0 +1,22 @@
+<section id="flowExplorer" class="fx fx-focus" aria-label="宏观微观套利资金图谱">
+  <header class="fx-header"><div><div class="fx-eyebrow">GROUP 12 / ON-CHAIN EVIDENCE</div><h1>资金流向与套利收益</h1><p>从角色总览，追到地址与单笔交易。实线为真实资产流，虚线只表示事件关联，点线为包装凭证转换。</p></div><button data-fx="close" class="fx-close" hidden>返回演示稿 ×</button></header>
+  <div class="fx-toolbar">
+    <div class="fx-modes" role="tablist"><button data-fx="macro" class="chosen">宏观资金流</button><button data-fx="arbs">谁在套利</button><button data-fx="reference">参考价值分配</button></div>
+    <div class="fx-presets"><button data-fx="focus">筛选 / 搜索</button><button data-fx="example">ETH 两池案例 ↗</button><button data-fx="tronexample">TRON 案例 ↗</button><button data-fx="back">返回上一层</button><button data-fx="reset">重置</button></div>
+  </div>
+  <form class="fx-filters" id="fxFilters">
+    <label>链<select id="fxChain"><option value="ethereum">Ethereum</option><option value="tron">TRON</option><option value="bitcoin">Bitcoin（11 月跨链补充）</option><option value="">所有已归档链</option></select></label>
+    <label>资产合约<select id="fxAsset"><option value="">全部资产 · 分币种列示</option></select></label>
+    <label>开始 UTC<input id="fxFrom" type="datetime-local" value="2026-10-29T20:20"></label>
+    <label>结束 UTC<input id="fxTo" type="datetime-local" value="2026-10-30T07:00"></label>
+    <label>最小数量<input id="fxMinimum" type="number" min="0" value="0" step="any" title="仅筛选单一合约时应用"></label>
+    <button type="submit">应用筛选</button>
+    <label class="fx-search-label">查地址 / 交易<input id="fxSearch" type="search" placeholder="输入完整或部分地址、交易哈希"></label><button data-fx="search" type="button">查找</button>
+  </form>
+  <div class="fx-crumb" id="fxCrumb">正在加载本地证据…</div>
+  <div class="fx-workspace">
+    <main class="fx-canvas-area"><div class="fx-graph-caption"><strong id="fxGraphTitle">角色总览</strong><span><button data-fx="zoomout" title="缩小">−</button><button data-fx="zoomfit">适配</button><button data-fx="zoomin" title="放大">＋</button></span></div><div class="fx-svg-wrap"><svg id="fxSvg" viewBox="0 0 1120 660" role="img" aria-label="可交互有向资金网络"><defs><marker id="fxArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs><g id="fxViewport"></g></svg><div id="fxTip" class="fx-tip" hidden></div><div class="fx-gesture">点击节点下钻 · 点击连线查证据 · 滚轮缩放 · 拖动画布 / 节点</div></div><div class="fx-legend"><span style="--c:#c87966">事件地址</span><span style="--c:#126c7a">池 / 协议</span><span style="--c:#258a73">交易操作地址</span><span style="--c:#c57b42">区块收款</span><span style="--c:#79638f">费用 / 跨链服务</span><span style="--c:#627b8a">其他地址</span><span>虚线：关联 · 点线：包装转换</span></div><div id="fxSteps" class="fx-steps"></div></main>
+    <aside class="fx-inspector" aria-live="polite"><div id="fxPanel"></div></aside>
+  </div>
+  <footer class="fx-footer"><span id="fxCoverage">本地归档读取中</span><span>转账周转量不等于损失或利润。收益按列示操作边界核验，收款不证明共同所有权。</span></footer>
+</section>

@@ -1,0 +1,162 @@
+[
+  {
+    "slide": 1,
+    "title": "谁从急迫兑换中获利？",
+    "source": "Ethereum.org · MEV https://ethereum.org/en/developers/docs/mev/；Angus Lamps · Breakdown of the Hack https://binance.lamps.works/?tab=breakdown"
+  },
+  {
+    "slide": 2,
+    "title": "今天回答三个问题",
+    "source": "Ethereum.org · MEV https://ethereum.org/en/developers/docs/mev/；Uniswap Labs · Sandwich Attack https://support.uniswap.org/hc/en-us/articles/19387081481741-What-is-a-sandwich-attack；项目归档研究结果"
+  },
+  {
+    "slide": 3,
+    "title": "MEV：交易顺序也有经济价值",
+    "source": "Ethereum.org · MEV https://ethereum.org/en/developers/docs/mev/"
+  },
+  {
+    "slide": 4,
+    "title": "从 Miner 到 Maximal：MEV 的发展脉络",
+    "source": "Daian et al. · Flash Boys 2.0 (2019) https://arxiv.org/abs/1904.05234；Flashbots Auction · 时间线与 Searcher https://docs.flashbots.net/flashbots-auction/overview；Ethereum.org · The Merge https://ethereum.org/en/roadmap/merge/"
+  },
+  {
+    "slide": 5,
+    "title": "谁负责找机会、打包、转发和出块？",
+    "source": "Ethereum.org · The Merge https://ethereum.org/en/roadmap/merge/；Flashbots · Block Builders https://docs.flashbots.net/flashbots-mev-boost/block-builders；Flashbots · Relay Fundamentals https://docs.flashbots.net/flashbots-mev-boost/relay；Flashbots · MEV-Boost Overview https://docs.flashbots.net/flashbots-mev-boost/introduction"
+  },
+  {
+    "slide": 6,
+    "title": "Auction：谁在向谁竞争出价？",
+    "source": "Flashbots · Block Builders https://docs.flashbots.net/flashbots-mev-boost/block-builders；Flashbots · Relay Fundamentals https://docs.flashbots.net/flashbots-mev-boost/relay；Flashbots · MEV-Boost Overview https://docs.flashbots.net/flashbots-mev-boost/introduction"
+  },
+  {
+    "slide": 7,
+    "title": "DEX Arbitrage：两个池的价差怎样变成收益？",
+    "source": "Ethereum.org · MEV https://ethereum.org/en/developers/docs/mev/；公开套利交易 0x5e1657…3ef4 https://eth.blockscout.com/tx/0x5e1657ef0e9be9bc72efefe59a2528d0d730d478cfc9e6cdd09af9f997bb3ef4"
+  },
+  {
+    "slide": 8,
+    "title": "Sandwich Attack：先抬价，再夹住用户成交",
+    "source": "Uniswap Labs · Sandwich Attack https://support.uniswap.org/hc/en-us/articles/19387081481741-What-is-a-sandwich-attack；Uniswap · AMM Pricing https://docs.uniswap.org/contracts/v2/concepts/advanced-topics/pricing"
+  },
+  {
+    "slide": 9,
+    "title": "两类 MEV：共同的排序价值，不同的获利路径",
+    "source": "Ethereum.org · MEV https://ethereum.org/en/developers/docs/mev/；Uniswap Labs · Sandwich Attack https://support.uniswap.org/hc/en-us/articles/19387081481741-What-is-a-sandwich-attack"
+  },
+  {
+    "slide": 10,
+    "title": "币安事件：冻结之前，资金被迅速兑换",
+    "source": "Angus Lamps · Breakdown of the Hack https://binance.lamps.works/?tab=breakdown"
+  },
+  {
+    "slide": 11,
+    "title": "冻结、可移动，与“永久无法追回”是三个口径",
+    "source": "Angus Lamps · Breakdown of the Hack https://binance.lamps.works/?tab=breakdown"
+  },
+  {
+    "slide": 12,
+    "title": "研究重点：急迫兑换后的 DEX 套利与价值分配",
+    "source": "Angus Lamps · Breakdown of the Hack https://binance.lamps.works/?tab=breakdown；data/processed/event_allocation/summary.json"
+  },
+  {
+    "slide": 13,
+    "title": "方法：先重建交易，再判断套利与排序影响",
+    "source": "src/decoding/extended_events.py；src/arbitrage/accounting.py；src/arbitrage/strategy_accounting.py；src/arbitrage/joint_front_replays.py"
+  },
+  {
+    "slide": 14,
+    "title": "代码实际读取哪些链上字段",
+    "source": "src/decoding/extended_events.py:extended_swap；src/arbitrage/accounting.py:native_flows"
+  },
+  {
+    "slide": 15,
+    "title": "严格套利标签的实际代码条件",
+    "source": "src/arbitrage/strategy_accounting.py:57–64；data/processed/mev_full_window/strategy_accounts_v4.json"
+  },
+  {
+    "slide": 16,
+    "title": "“与事件相关”在代码里怎样判断",
+    "source": "src/event_allocation/allocate.py:Pools.first、subsequent_allocation"
+  },
+  {
+    "slide": 17,
+    "title": "历史重放：固定输入，比较指定排序干预",
+    "source": "data/processed/mev_full_window/joint_front_replays.json；src/arbitrage/joint_front_replays.py"
+  },
+  {
+    "slide": 18,
+    "title": "资产闭合需要处理包装、凭证与借款",
+    "source": "src/event_allocation/ethereum_journal.py:position_adjustments；data/processed/mev_full_window/comet_resolver_equity.json"
+  },
+  {
+    "slide": 19,
+    "title": "Gas、priority 与直接付款如何入账",
+    "source": "src/arbitrage/accounting.py:cashflow；src/arbitrage/indirect_payments.py:fee_paths；src/event_allocation/tron_journal.py"
+  },
+  {
+    "slide": 20,
+    "title": "真实案例：两池套利净留存 0.160412 ETH",
+    "source": "src/arbitrage/strategy_accounting.py:57–64；data/processed/mev_full_window/strategy_accounts_v4.json；Etherscan: https://etherscan.io/tx/0xb7122cf480699c94bccc161f147dfde4fc207e0db0e6da0249fff284af47c5b6"
+  },
+  {
+    "slide": 21,
+    "title": "真实三明治样本：把收益和目标输出变化分开",
+    "source": "data/processed/mev_full_window/strategy_accounts_v4.json；victim_case_accounts.json；https://etherscan.io/tx/0x662ff54a34a6f1fa258b01c57aff1d7f53601699fe4f1f8a8a66a0f76cae7c74；https://etherscan.io/tx/0x8300d3042e9e7d745367530c262370b9903a54866790711a47971b0fb7f1fb06；https://etherscan.io/tx/0x7890dd1fecb9bdcbd805158c09919d7af515ae5fd2a0a13359812c27d04b3ac3"
+  },
+  {
+    "slide": 22,
+    "title": "“赚了多少”需要分两种结果报告",
+    "source": "data/processed/mev_full_window/strategy_accounting_v4_summary.json；data/processed/event_allocation/allocation_by_role.json"
+  },
+  {
+    "slide": 23,
+    "title": "已核验闭合单元：毛盈余怎样分配？",
+    "source": "data/processed/mev_full_window/strategy_accounts_v4.json；data/processed/presentation_graph/closed_cycle_distribution.json"
+  },
+  {
+    "slide": 24,
+    "title": "参考价值流向哪些经济环节？",
+    "source": "data/processed/event_allocation/allocation_by_role.json；summary.json"
+  },
+  {
+    "slide": 25,
+    "title": "LP 的交易时价差与终点库存表现不同",
+    "source": "data/processed/event_allocation/lp_inventory_valuations.json"
+  },
+  {
+    "slide": 26,
+    "title": "区块收款之后：怎样核对 Proposer 分配？",
+    "source": "data/processed/event_allocation/proposer_secondary_allocation.json；whole_block_native_settlements.json"
+  },
+  {
+    "slide": 27,
+    "title": "与 Bitquery 对照，必须先对齐口径",
+    "source": "https://bitquery.io/investigations/binance-hack-who-profited；data/processed/event_allocation/policy.json"
+  },
+  {
+    "slide": 28,
+    "title": "谁流向谁，谁从中套利？",
+    "source": "fund_flow_graph_edges.parquet + 严格套利回执 / trace + TRON 共同窗口回执；点击 G 打开图谱"
+  },
+  {
+    "slide": 29,
+    "title": "结论的证据范围：哪些金额能成立？",
+    "source": "data/processed/event_allocation/summary.json；统一分配报告"
+  },
+  {
+    "slide": 30,
+    "title": "结论：套利可核验，分配要分层报告",
+    "source": "项目归档策略账、统一分配账与历史重放；Angus Lamps · Breakdown of the Hack https://binance.lamps.works/?tab=breakdown"
+  },
+  {
+    "slide": 31,
+    "title": "公开资料与案例来源",
+    "source": "Ethereum.org · MEV https://ethereum.org/en/developers/docs/mev/；Daian et al. · Flash Boys 2.0 (2019) https://arxiv.org/abs/1904.05234；Angus Lamps · Breakdown of the Hack https://binance.lamps.works/?tab=breakdown"
+  },
+  {
+    "slide": 32,
+    "title": "代码与证据索引",
+    "source": "所有源文件为本项目现有实现"
+  }
+]
